@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>JalanYuk • Transportasi Online Pidie • Glow Border & Cash Payment</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Gradasi warna utama + efek cahaya oranye pada border & box-shadow (tidak pada teks/icon) */
+        :root {
+            --bg-primary: #fefcf5;
+            --bg-secondary: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --card-bg: #ffffff;
+            --border-color: #ffedd5;
+            --input-bg: #ffffff;
+            --status-bg: #f3f4f6;
+            --footer-bg: #1f2937;
+            --footer-text: #e5e7eb;
+            --primary-orange: #f97316;
+            --primary-dark: #ea580c;
+            --glow-orange: 0 0 8px #f97316, 0 0 12px #ff9f4a, 0 0 20px rgba(249,115,22,0.5);
+            --glow-orange-soft: 0 0 5px #f97316, 0 0 8px rgba(249,115,22,0.4);
+            --gradient-hero: linear-gradient(135deg, #fff6e5 0%, #ffe4c4 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff, #fffaf5);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --radius-xl: 28px;
+        }
+
+        /* Dark Mode dengan gradasi gelap & glow lebih redup */
+        body.dark {
+            --bg-primary: #121826;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --input-bg: #0f172a;
+            --status-bg: #0f172a;
+            --footer-bg: #0f172a;
+            --footer-text: #cbd5e1;
+            --gradient-hero: linear-gradient(135deg, #1a1f2e, #0f172a);
+            --gradient-card: linear-gradient(145deg, #1e293b, #111827);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            --glow-orange: 0 0 6px #f97316, 0 0 10px #ff914d, 0 0 15px rgba(249,115,22,0.6);
+            --glow-orange-soft: 0 0 4px #f97316, 0 0 6px rgba(249,115,22,0.5);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        h1, h2, h3, .logo, .nav-links a {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* navbar DIPERKECIL - padding dan gap lebih kecil */
+        .navbar {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.8rem;  /* padding diperkecil */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s;
+        }
+
+        .logo {
+            font-size: 1.5rem;  /* ukuran logo sedikit lebih kecil */
+            font-weight: 800;
+            background: linear-gradient(120deg, var(--primary-orange), #ffb347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo i {
+            margin-right: 6px;
+            color: var(--primary-orange);
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;  /* jarak antar link lebih kecil */
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;  /* font lebih kecil */
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .theme-toggle {
+            background: var(--primary-orange);
+            border: none;
+            padding: 5px 10px;  /* tombol lebih kecil */
+            border-radius: 40px;
+            cursor: pointer;
+            color: white;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-dark);
+            transform: scale(1.03);
+            box-shadow: var(--glow-orange);
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--primary-orange);
+        }
+
+        /* Hero gradasi dengan pinggiran bercahaya ORANYE */
+        .hero {
+            max-width: 1280px;
+            margin: 1.5rem auto 0;  /* margin atas dikurangi */
+            padding: 1.5rem 2rem 1rem;
+            text-align: center;
+            background: var(--gradient-hero);
+            border-radius: 60px;
+            transition: 0.3s;
+            border: 2px solid rgba(249,115,22,0.6);
+            box-shadow: var(--glow-orange), inset 0 1px 2px rgba(255,255,255,0.3);
+        }
+
+        .vehicle-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-orange);
+            flex-wrap: wrap;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-orange), #facc15, var(--primary-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 0.8rem auto;
+            max-width: 600px;
+        }
+
+        .hero-cta {
+            background: var(--primary-orange);
+            border: none;
+            padding: 10px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--glow-orange);
+        }
+
+        .hero-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px #f97316, 0 0 20px #ff914d;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* SEMUA CARD memiliki pinggiran bercahaya oranye (glow) - tanpa glow pada teks */
+        .weather-card, .payment-card, .history-card, .booking-card, .chat-card, .service-card, .about-card {
+            background: var(--gradient-card);
+            border-radius: var(--radius-xl);
+            padding: 1.3rem;
+            box-shadow: var(--shadow-md), var(--glow-orange-soft);
+            border: 1px solid rgba(249,115,22,0.5);
+            transition: all 0.25s ease;
+        }
+        
+        /* Efek hover pinggiran makin terang & glow kuat */
+        .weather-card:hover, .payment-card:hover, .history-card:hover, .booking-card:hover, .chat-card:hover, .service-card:hover, .about-card:hover {
+            border-color: var(--primary-orange);
+            box-shadow: var(--glow-orange);
+            transform: translateY(-3px);
+        }
+
+        .booking-card {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-orange);
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 16px 10px 42px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 60px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus {
+            border-color: var(--primary-orange);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.2), var(--glow-orange-soft);
+        }
+
+        .service-simple {
+            display: flex;
+            gap: 0.8rem;
+            margin: 0.5rem 0 0.5rem;
+        }
+
+        .service-btn {
+            flex: 1;
+            background: var(--bg-primary);
+            border-radius: 60px;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .service-btn.active {
+            background: linear-gradient(120deg, #fef3c7, #ffe4b5);
+            border-color: var(--primary-orange);
+            color: #c2410c;
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        body.dark .service-btn.active {
+            background: linear-gradient(120deg, #2d1f00, #3e2a0c);
+            color: #ffb347;
+            box-shadow: 0 0 5px #f97316;
+        }
+
+        .price-card {
+            background: var(--bg-primary);
+            padding: 0.8rem;
+            border-radius: 40px;
+            text-align: center;
+            margin: 1.2rem 0;
+            border: 1px solid rgba(249,115,22,0.4);
+            box-shadow: inset 0 0 3px rgba(249,115,22,0.2), var(--glow-orange-soft);
+        }
+
+        .price-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-orange);
+        }
+
+        .price-card span {
+            font-size: 0.85rem;
+        }
+        .price-card small {
+            font-size: 0.7rem;
+        }
+
+        .btn-order, .btn-pay {
+            width: 100%;
+            background: linear-gradient(95deg, var(--primary-orange), #ff914d);
+            padding: 12px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            box-shadow: var(--glow-orange);
+        }
+
+        .btn-order:hover, .btn-pay:hover {
+            background: linear-gradient(95deg, var(--primary-dark), #f97316);
+            transform: scale(0.98);
+            box-shadow: 0 0 12px #f97316, 0 0 20px #ff914d;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.5rem;
+            justify-content: space-between;
+        }
+        .pay-option {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 0;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+        .pay-option.active {
+            background: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+            box-shadow: var(--glow-orange-soft);
+        }
+        .pay-option i {
+            font-size: 0.9rem;
+        }
+
+        .status-box {
+            margin-top: 1rem;
+            background: var(--status-bg);
+            border-radius: 40px;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.8rem;
+            border: 1px solid rgba(249,115,22,0.4);
+        }
+
+        /* riwayat list dengan border glow */
+        .history-list {
+            max-height: 260px;
+            overflow-y: auto;
+            margin-top: 0.8rem;
+        }
+        .history-item {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-orange);
+            font-size: 0.75rem;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05), 0 0 0 1px rgba(249,115,22,0.2);
+        }
+        .history-item:hover {
+            border-left-width: 6px;
+            box-shadow: var(--glow-orange-soft);
+            transform: scale(1.01);
+        }
+        .history-item p {
+            margin: 3px 0;
+        }
+        .empty-history {
+            text-align: center;
+            padding: 15px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+        .btn-clear {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 30px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            margin-top: 8px;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .btn-clear:hover {
+            background: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+            box-shadow: var(--glow-orange-soft);
+        }
+
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+
+        .service-card {
+            flex: 1;
+            min-width: 180px;
+            max-width: 260px;
+            text-align: center;
+            transition: 0.2s;
+            border: 1px solid rgba(249,115,22,0.6);
+            box-shadow: var(--glow-orange-soft);
+            padding: 1.2rem;
+        }
+        .service-card h3 {
+            font-size: 1.1rem;
+        }
+        .service-card p {
+            font-size: 0.8rem;
+        }
+
+        .service-card i {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            margin-bottom: 8px;
+        }
+
+        .chat-messages {
+            height: 220px;
+            overflow-y: auto;
+            border: 1px solid rgba(249,115,22,0.5);
+            border-radius: 20px;
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+            background: var(--bg-primary);
+            box-shadow: inset 0 0 3px rgba(249,115,22,0.2);
+        }
+
+        .message {
+            margin-bottom: 0.8rem;
+            padding: 6px 10px;
+            border-radius: 16px;
+            max-width: 80%;
+            font-size: 0.8rem;
+        }
+
+        .message.user {
+            background: var(--primary-orange);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+            box-shadow: 0 0 6px #f97316;
+        }
+
+        .message.admin {
+            background: var(--status-bg);
+            color: var(--text-primary);
+            border: 1px solid rgba(249,115,22,0.3);
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-group input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .chat-input-group button {
+            background: var(--primary-orange);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            box-shadow: var(--glow-orange-soft);
+            font-size: 0.8rem;
+        }
+
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            margin-top: 2rem;
+            padding: 1.5rem 1.5rem;
+            border-radius: 40px 40px 0 0;
+            border-top: 2px solid var(--primary-orange);
+            box-shadow: 0 -5px 15px rgba(249,115,22,0.1);
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+            font-size: 0.8rem;
+        }
+        .footer-inner h3, .footer-inner h4 {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 780px) {
+            .navbar {
+                padding: 0.5rem 1rem;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: var(--card-bg);
+                padding: 0.8rem;
+                border-radius: 28px;
+                margin-top: 0.8rem;
+                gap: 0.8rem;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .service-simple {
+                flex-direction: column;
+            }
+            .vehicle-icons {
+                font-size: 1.8rem;
+            }
+            .features-row {
+                flex-direction: column;
+            }
+            .payment-methods {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(95deg, var(--primary-orange), #ff914d);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            z-index: 200;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2), var(--glow-orange);
+            animation: slideIn 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .weather-temp {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .weather-info p {
+            font-size: 0.8rem;
+        }
+        .about-card {
+            background: var(--gradient-card);
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid rgba(249,115,22,0.5);
+        }
+        .about-card p {
+            font-size: 0.85rem;
+        }
+        .about-card h2 {
+            font-size: 1.3rem;
+        }
+        .chat-card h3, .payment-card h3, .history-card h3, .weather-card h3 {
+            font-size: 1.1rem;
+        }
+        .booking-card h2 {
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar DIPERKECIL -->
+<div class="navbar" id="navbar">
+    <div class="logo">
+        <i class="fas fa-road"></i> JalanYuk
+    </div>
+    <div class="menu-icon" id="menuIcon">
+        <i class="fas fa-bars"></i>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a>
+        <a href="#booking">Pesan</a>
+        <a href="#services">Layanan</a>
+        <a href="#chat">Chat</a>
+        <a href="#history-section">Riwayat</a>
+        <button class="theme-toggle" id="themeToggle">🌓 Dark/Light</button>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section id="home">
+    <div class="hero">
+        <div class="vehicle-icons">
+            <i class="fas fa-motorcycle"></i>
+            <i class="fas fa-car"></i>
+            <i class="fas fa-car-side"></i>
+        </div>
+        <h1>Mau Kemana?<br>JalanYuk Aja!</h1>
+        <p>Layanan transportasi online cepat, aman, dan hemat untuk masyarakat Pidie.<br>Yuk jalan, sampai tujuan!</p>
+        <button class="hero-cta" id="heroScrollBtn">Yuk Pesan Sekarang <i class="fas fa-arrow-right"></i></button>
+    </div>
+</section>
+
+<!-- Form Pemesanan -->
+<div class="container" id="booking">
+    <div class="booking-card">
+        <h2 style="margin-bottom: 0.2rem; text-align: center;"><i class="fas fa-pen-alt"></i> Pesan Kendaraan</h2>
+        <p style="margin-bottom: 1rem; text-align: center; color: var(--text-secondary); font-size: 0.8rem;">Isi lokasi & pilih layanan</p>
+
+        <div class="form-group">
+            <label><i class="fas fa-circle-dot"></i> Lokasi Penjemputan</label>
+            <div class="input-icon">
+                <i class="fas fa-map-pin"></i>
+                <input type="text" id="pickup" placeholder="Cari lokasi penjemputan..." value="Pasar Sigli">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-flag-checkered"></i> Lokasi Tujuan</label>
+            <div class="input-icon">
+                <i class="fas fa-location-dot"></i>
+                <input type="text" id="destination" placeholder="Cari lokasi tujuan..." value="Kampus UMMU">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-taxi"></i> Pilih Layanan</label>
+            <div class="service-simple" id="serviceGroup">
+                <div class="service-btn active" data-vehicle="motor">
+                    <i class="fas fa-motorcycle"></i> Motor
+                </div>
+                <div class="service-btn" data-vehicle="mobil">
+                    <i class="fas fa-car"></i> Mobil
+                </div>
+            </div>
+        </div>
+
+        <div class="price-card">
+            <span>💰 Estimasi Harga</span>
+            <div class="price-value" id="estPrice">Rp 0</div>
+            <small>*dihitung per kilometer (Motor Rp2.000 | Mobil Rp5.000)</small>
+        </div>
+
+        <button class="btn-order" id="orderNowBtn"><i class="fas fa-paper-plane"></i> Yuk! Pesan Sekarang</button>
+        
+        <div id="orderStatus" class="status-box">
+            <i class="fas fa-car-side"></i> Siap memesan? Klik tombol di atas
+        </div>
+    </div>
+</div>
+
+<!-- Fitur Tambahan: Cuaca, Pembayaran (DANA + TUNAI) & RIWAYAT -->
+<div class="container">
+    <div class="features-row">
+        <!-- Cek Cuaca -->
+        <div class="weather-card">
+            <h3><i class="fas fa-cloud-sun"></i> Cek Cuaca Hari Ini</h3>
+            <div id="weatherInfo" class="weather-info">
+                <p>🌍 Lokasi: Pidie, Aceh</p>
+                <div class="weather-temp" id="weatherTemp">--°C</div>
+                <p id="weatherDesc">Memuat data cuaca...</p>
+                <button id="refreshWeather" class="btn-pay" style="margin-top: 0.8rem; padding: 6px; font-size:0.75rem;">🔄 Refresh Cuaca</button>
+            </div>
+        </div>
+
+        <!-- Pembayaran via DANA & TUNAI -->
+        <div class="payment-card">
+            <h3><i class="fas fa-wallet"></i> Metode Pembayaran</h3>
+            <div class="payment-methods" id="paymentMethodGroup">
+                <div class="pay-option active" data-payment="dana">
+                    <i class="fab fa-android"></i> DANA
+                </div>
+                <div class="pay-option" data-payment="cash">
+                    <i class="fas fa-money-bill-wave"></i> TUNAI
+                </div>
+            </div>
+            <div id="paymentDetailArea">
+                <p style="margin: 0.8rem 0 0.3rem; font-size: 0.8rem;" id="paymentInstruction">Nomor DANA: <strong>082268415784</strong></p>
+                <button id="payActionBtn" class="btn-pay" style="padding: 10px;"><i class="fas fa-check-circle"></i> Konfirmasi Pembayaran</button>
+            </div>
+            <div id="paymentStatus" class="status-box" style="margin-top: 0.8rem; font-size: 0.75rem;">
+                Belum ada pembayaran
+            </div>
+        </div>
+
+        <!-- RIWAYAT PEMESANAN -->
+        <div class="history-card" id="history-section">
+            <h3><i class="fas fa-history"></i> Riwayat Pemesanan</h3>
+            <div id="historyListContainer" class="history-list">
+                <div class="empty-history">Belum ada pesanan. Yuk pesan sekarang!</div>
+            </div>
+            <button id="clearHistoryBtn" class="btn-clear"><i class="fas fa-trash-alt"></i> Hapus Semua Riwayat</button>
+        </div>
+    </div>
+</div>
+
+<!-- Chat -->
+<div class="container" id="chat">
+    <div class="chat-card" style="padding:1.2rem;">
+        <h3><i class="fas fa-comments"></i> Chat Customer Service</h3>
+        <p style="margin-bottom: 0.8rem; font-size: 0.8rem; color: var(--text-secondary);">Tanya apapun tentang perjalanan kamu</p>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message admin"><strong>Admin JalanYuk:</strong><br>Halo! Ada yang bisa kami bantu? Silakan tanyakan tentang perjalanan atau kendala kamu.</div>
+        </div>
+        <div class="chat-input-group">
+            <input type="text" id="chatInput" placeholder="Ketik pesan kamu...">
+            <button id="sendChatBtn"><i class="fas fa-paper-plane"></i> Kirim</button>
+        </div>
+    </div>
+</div>
+
+<!-- Layanan -->
+<section id="services" class="container">
+    <h2 style="font-size: 1.5rem; text-align: center;">✨ Layanan Kami untuk Pidie ✨</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-motorcycle"></i><h3>Ride Motor</h3><p>Cepat & hemat untuk perjalanan harian.</p></div>
+        <div class="service-card"><i class="fas fa-car"></i><h3>Ride Mobil</h3><p>Nyaman untuk perjalanan keluarga.</p></div>
+    </div>
+</section>
+
+<!-- Tentang -->
+<section id="about" class="container">
+    <div class="about-card">
+        <h2><i class="fas fa-info-circle"></i> Tentang JalanYuk</h2>
+        <p style="margin-top: 0.8rem;">JalanYuk hadir untuk membantu masyarakat bepergian dengan mudah, nyaman, dan cepat. Dengan armada motor dan mobil, setiap perjalanan jadi lebih asik dan efisien.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-map-marker-alt"></i> <strong>Lokasi operasional:</strong> Pidie, Aceh</p>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div><h3><i class="fas fa-car"></i> JalanYuk</h3><p>Transportasi online untuk masyarakat Pidie</p></div>
+        <div><h4>📍 Pidie, Aceh</h4><p><i class="fab fa-whatsapp"></i> +62 822 7447 2641<br>📧 hello@jalanyuk.id</p></div>
+        <div><h4>Ikuti kami</h4><p><i class="fab fa-instagram"></i> @jalanyukpidie<br><i class="fab fa-tiktok"></i> jalanyuk_aceh</p></div>
+    </div>
+    <div style="text-align: center; margin-top: 1.2rem; font-size: 0.7rem;">&copy; 2026 JalanYuk • Yuk Jalan Sekarang!</div>
+</footer>
+
+<script>
+    // DARK MODE
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); });
+    if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+
+    // Simulasi jarak
+    function getDistance(pickup, destination) {
+        if (!pickup || !destination) return 5;
+        let h1=0, h2=0;
+        for(let i=0;i<pickup.length;i++) h1+=pickup.charCodeAt(i);
+        for(let i=0;i<destination.length;i++) h2+=destination.charCodeAt(i);
+        return Math.abs(h1-h2)%23+2;
+    }
+
+    let selectedVehicle = 'motor';
+    const rateMotor=2000, rateMobil=5000;
+    const pickupInput=document.getElementById('pickup'), destInput=document.getElementById('destination');
+    const priceSpan=document.getElementById('estPrice');
+    const serviceBtns=document.querySelectorAll('.service-btn');
+    const orderBtn=document.getElementById('orderNowBtn');
+    const statusDiv=document.getElementById('orderStatus');
+    const heroBtn=document.getElementById('heroScrollBtn');
+
+    function updateEstimate() {
+        let p=pickupInput.value.trim(), d=destInput.value.trim();
+        if(!p || !d){ priceSpan.innerText='Rp 0'; return; }
+        const dist=getDistance(p,d);
+        const rate=selectedVehicle==='motor'?rateMotor:rateMobil;
+        priceSpan.innerText=`Rp ${(dist*rate).toLocaleString('id-ID')}`;
+    }
+    pickupInput.addEventListener('input',updateEstimate);
+    destInput.addEventListener('input',updateEstimate);
+    serviceBtns.forEach(btn=>{ btn.addEventListener('click',()=>{ serviceBtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); selectedVehicle=btn.getAttribute('data-vehicle'); updateEstimate(); }); });
+
+    function showNotif(msg){ let n=document.createElement('div'); n.className='notification'; n.innerHTML=`<i class="fas fa-bell"></i> ${msg}`; document.body.appendChild(n); setTimeout(()=>{ n.style.opacity='0'; setTimeout(()=>n.remove(),400); },3000); }
+
+    // Riwayat
+    let orderHistory=[];
+    function loadHistory(){ const stored=localStorage.getItem('jalanyuk_history'); orderHistory=stored?JSON.parse(stored):[]; renderHistory(); }
+    function saveHistory(){ localStorage.setItem('jalanyuk_history',JSON.stringify(orderHistory)); }
+    function addToHistory(detail){ orderHistory.unshift(detail); if(orderHistory.length>20) orderHistory.pop(); saveHistory(); renderHistory(); }
+    function renderHistory(){
+        const container=document.getElementById('historyListContainer');
+        if(!container) return;
+        if(orderHistory.length===0){ container.innerHTML='<div class="empty-history">Belum ada pesanan. Yuk pesan sekarang!</div>'; return; }
+        let html='';
+        orderHistory.forEach(item=>{ html+=`<div class="history-item"><p><strong><i class="fas fa-calendar-alt"></i> ${item.tanggal}</strong></p><p>🚗 ${item.vehicle} | 📍 ${item.pickup} → ${item.destination}</p><p>💰 Total: ${item.totalHarga} | 🆔 #${item.orderId} | 💳 ${item.paymentMethod}</p><p><small>Status: <span style="color:#f97316;">Selesai</span></small></p></div>`; });
+        container.innerHTML=html;
+    }
+    document.getElementById('clearHistoryBtn')?.addEventListener('click',()=>{ if(confirm('Hapus semua riwayat?')){ orderHistory=[]; saveHistory(); renderHistory(); showNotif('Riwayat dikosongkan'); } });
+    function generateOrderId(){ return 'JY'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1000); }
+
+    // PAYMENT LOGIC (DANA / TUNAI)
+    let currentPaymentMethod = 'dana';
+    const payOptions = document.querySelectorAll('.pay-option');
+    const paymentInstruction = document.getElementById('paymentInstruction');
+    const payActionBtn = document.getElementById('payActionBtn');
+    const paymentStatusDiv = document.getElementById('paymentStatus');
+
+    payOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+            payOptions.forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+            currentPaymentMethod = opt.getAttribute('data-payment');
+            if(currentPaymentMethod === 'dana') {
+                paymentInstruction.innerHTML = 'Nomor DANA: <strong>082268415784</strong><br><small>Klik tombol untuk bayar via DANA</small>';
+                payActionBtn.innerHTML = '<i class="fab fa-android"></i> Bayar via DANA';
+            } else {
+                paymentInstruction.innerHTML = 'Pembayaran TUNAI (Cash) saat bertemu driver.<br><small>Silakan siapkan uang pas.</small>';
+                payActionBtn.innerHTML = '<i class="fas fa-money-bill-wave"></i> Konfirmasi Bayar Tunai';
+            }
+            paymentStatusDiv.innerHTML = 'Menunggu pembayaran...';
+        });
+    });
+
+    payActionBtn.addEventListener('click', () => {
+        if(currentPaymentMethod === 'dana') {
+            paymentStatusDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Mengarahkan ke DANA...`;
+            setTimeout(() => {
+                paymentStatusDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#4caf50;"></i> Pembayaran DANA berhasil! Terima kasih.`;
+                showNotif(`💰 Pembayaran via DANA sukses!`);
+            }, 1500);
+            window.open(`https://link.dana.id/qr/082268415784`, '_blank');
+        } else {
+            paymentStatusDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#4caf50;"></i> Pembayaran TUNAI dikonfirmasi. Bayar langsung ke driver ya!`;
+            showNotif(`💵 Pembayaran Tunai akan diterima driver saat tiba di tujuan.`);
+        }
+    });
+
+    // Order + simpan riwayat
+    let orderTimeout;
+    function handleOrder() {
+        const pickup = pickupInput.value.trim();
+        const dest = destInput.value.trim();
+        if(!pickup || !dest){ statusDiv.innerHTML=`<i class="fas fa-exclamation-triangle"></i> Isi lokasi!`; return; }
+        const distance = getDistance(pickup, dest);
+        const totalPrice = selectedVehicle === 'motor' ? distance * rateMotor : distance * rateMobil;
+        const vehicleName = selectedVehicle === 'motor' ? 'Motor 🛵' : 'Mobil 🚗';
+        const totalFormatted = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+        statusDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Mencari driver...`;
+        orderBtn.disabled = true; orderBtn.style.opacity='0.6';
+        if(orderTimeout) clearTimeout(orderTimeout);
+        orderTimeout = setTimeout(() => {
+            const orderId = generateOrderId();
+            const now = new Date();
+            const tanggal = `${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})}`;
+            const paymentMethodName = currentPaymentMethod === 'dana' ? 'DANA' : 'TUNAI';
+            addToHistory({ orderId, tanggal, pickup, destination:dest, vehicle:vehicleName, totalHarga:totalFormatted, paymentMethod:paymentMethodName });
+            statusDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#f97316;"></i> Driver siap! 🚀<br>📍 ${pickup} → ${dest}<br>🚗 ${vehicleName} | ${totalFormatted}<br>🆔 #${orderId} | 💳 ${paymentMethodName}`;
+            showNotif(`✅ Pesanan berhasil! Metode pembayaran: ${paymentMethodName}. Cek riwayat.`);
+            orderBtn.disabled = false; orderBtn.style.opacity='1';
+        }, 2000);
+    }
+    orderBtn.addEventListener('click', handleOrder);
+    heroBtn.addEventListener('click',()=>{ document.getElementById('booking').scrollIntoView({ behavior:'smooth' }); });
+
+    // Cuaca
+    const weatherTemp=document.getElementById('weatherTemp'), weatherDesc=document.getElementById('weatherDesc');
+    function updateWeather(){ const temps=[24,25,26,27,28,29,30]; const conds=['Cerah','Berawan','Hujan Ringan','Mendung','Berawan']; weatherTemp.innerHTML=`${temps[Math.floor(Math.random()*temps.length)]}°C`; weatherDesc.innerHTML=`${conds[Math.floor(Math.random()*conds.length)]} | Kelembapan ${Math.floor(Math.random()*30+60)}%`; }
+    updateWeather(); document.getElementById('refreshWeather')?.addEventListener('click',updateWeather);
+    
+    // Chat
+    const chatMessages=document.getElementById('chatMessages'), chatInput=document.getElementById('chatInput'), sendBtn=document.getElementById('sendChatBtn');
+    function addMessage(text,sender){ const div=document.createElement('div'); div.className=`message ${sender}`; if(sender==='admin') div.innerHTML=`<strong>Admin JalanYuk:</strong><br>${text}`; else div.innerHTML=`<strong>Anda:</strong><br>${text}`; chatMessages.appendChild(div); chatMessages.scrollTop=chatMessages.scrollHeight; }
+    function sendMessage(){ const text=chatInput.value.trim(); if(!text) return; addMessage(text,'user'); chatInput.value=''; setTimeout(()=>{ const replies=["Terima kasih! Kami segera respon.","Baik, akan kami bantu.","Mohon tunggu sebentar.","Terima kasih sudah menghubungi JalanYuk 😊","Info akan diteruskan ke driver."]; addMessage(replies[Math.floor(Math.random()*replies.length)],'admin'); },1000); }
+    sendBtn.addEventListener('click',sendMessage); chatInput.addEventListener('keypress',(e)=>{ if(e.key==='Enter') sendMessage(); });
+    
+    // Mobile menu
+    const menuIcon=document.getElementById('menuIcon'), navLinks=document.getElementById('navLinks');
+    menuIcon.addEventListener('click',()=>navLinks.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a').forEach(link=>{ link.addEventListener('click',()=>{ navLinks.classList.remove('show'); const target=link.getAttribute('href'); if(target && target!=='#'){ const el=document.querySelector(target); if(el) el.scrollIntoView({ behavior:'smooth' }); } }); });
+    
+    updateEstimate();
+    loadHistory();
+</script>
+</body>
+</html>
